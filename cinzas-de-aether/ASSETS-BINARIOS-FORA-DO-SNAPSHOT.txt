@@ -1,0 +1,32 @@
+Arquivos binários que o conector GitHub (snapshot UTF-8) não sobe e ficam no pacote jogável:
+apocalipse_magico/sounds/aether_cast.ogg
+apocalipse_magico/sounds/aether_heal.ogg
+apocalipse_magico/sounds/aether_meteor.ogg
+apocalipse_magico/sounds/aether_wind.ogg
+apocalipse_magico/sounds/aether_wraith.ogg
+apocalipse_magico/textures/aether_ash.png
+apocalipse_magico/textures/aether_burnt_log.png
+apocalipse_magico/textures/aether_burnt_wood.png
+apocalipse_magico/textures/aether_cobble.png
+apocalipse_magico/textures/aether_crystal_block.png
+apocalipse_magico/textures/aether_crystal_ore.png
+apocalipse_magico/textures/aether_crystal_shard.png
+apocalipse_magico/textures/aether_dirt.png
+apocalipse_magico/textures/aether_grass_side.png
+apocalipse_magico/textures/aether_grass_top.png
+apocalipse_magico/textures/aether_leaves.png
+apocalipse_magico/textures/aether_mana.png
+apocalipse_magico/textures/aether_particle.png
+apocalipse_magico/textures/aether_rune.png
+apocalipse_magico/textures/aether_rune_stone.png
+apocalipse_magico/textures/aether_sand.png
+apocalipse_magico/textures/aether_staff_heal.png
+apocalipse_magico/textures/aether_staff_light.png
+apocalipse_magico/textures/aether_staff_meteor.png
+apocalipse_magico/textures/aether_staff_wind.png
+apocalipse_magico/textures/aether_stone.png
+apocalipse_magico/textures/aether_wraith.png
+indie_core/textures/indie_hunger.png
+indie_core/textures/indie_xp.png
+
+Também fora: binários do motor Luanti, payload.zip, .exe e mundos salvos.
