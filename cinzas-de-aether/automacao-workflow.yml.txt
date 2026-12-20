@@ -1,0 +1,76 @@
+name: Cinzas de Aether - gerar executavel
+
+# Gera Cinzas-de-Aether.exe (+ ZIP) a cada mudanca na pasta do jogo
+# e publica na Release "cinzas-v<versao>" para baixar com um clique.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "cinzas-de-aether/**"
+      - ".github/workflows/cinzas-de-aether.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cinzas-de-aether-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar ferramentas (MinGW, Pillow, ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq g++-mingw-w64-x86-64 python3-pil ffmpeg zip
+
+      - name: Ler a versao
+        id: versao
+        run: echo "versao=$(tr -d ' \n' < cinzas-de-aether/VERSION.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Montar o pacote do jogo (Luanti oficial + mods proprios)
+        run: python3 cinzas-de-aether/tools/montar_pacote.py --saida build/pacote
+
+      - name: Compilar o executavel unico
+        env:
+          CXX: x86_64-w64-mingw32-g++
+          WINDRES: x86_64-w64-mingw32-windres
+        run: |
+          mkdir -p dist/Cinzas-de-Aether
+          python3 cinzas-de-aether/launcher/build_exe.py \
+            --game build/pacote \
+            --out dist/Cinzas-de-Aether/Cinzas-de-Aether.exe \
+            --version "${{ steps.versao.outputs.versao }}"
+          cp cinzas-de-aether/README.md dist/Cinzas-de-Aether/LEIA-ME.md
+          cd dist && zip -r Cinzas-de-Aether.zip Cinzas-de-Aether
+          ls -la Cinzas-de-Aether Cinzas-de-Aether.zip
+          sha256sum Cinzas-de-Aether/Cinzas-de-Aether.exe Cinzas-de-Aether.zip
+
+      - name: Guardar como artifact da execucao
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cinzas-de-Aether-${{ steps.versao.outputs.versao }}
+          path: |
+            dist/Cinzas-de-Aether/Cinzas-de-Aether.exe
+            dist/Cinzas-de-Aether.zip
+
+      - name: Publicar na Release (baixar com um clique)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ steps.versao.outputs.versao }}
+        run: |
+          tag="cinzas-v$VERSAO"
+          notas="Cinzas de Aether $VERSAO - baixe o Cinzas-de-Aether.zip, extraia e de dois cliques em Cinzas-de-Aether.exe. Atualizar preserva seu mundo e progresso. Gerado automaticamente pelo GitHub Actions a partir do codigo em cinzas-de-aether/."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/Cinzas-de-Aether.zip dist/Cinzas-de-Aether/Cinzas-de-Aether.exe --clobber
+            gh release edit "$tag" --title "Cinzas de Aether $VERSAO" --notes "$notas"
+          else
+            gh release create "$tag" dist/Cinzas-de-Aether.zip dist/Cinzas-de-Aether/Cinzas-de-Aether.exe \
+              --title "Cinzas de Aether $VERSAO" --notes "$notas"
+          fi
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$tag"
