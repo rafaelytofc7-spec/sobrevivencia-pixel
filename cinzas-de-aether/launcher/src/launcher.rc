@@ -3,8 +3,8 @@
 101 RCDATA "../payload.zip"
 102 BITMAP "header.bmp"
 1 VERSIONINFO
-FILEVERSION 1,1,0,0
-PRODUCTVERSION 1,1,0,0
+FILEVERSION 1,1,1,0
+PRODUCTVERSION 1,1,1,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -17,11 +17,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Cinzas de Aether"
             VALUE "FileDescription", "Cinzas de Aether - RPG magico apocaliptico"
-            VALUE "FileVersion", "1.1.0"
+            VALUE "FileVersion", "1.1.1"
             VALUE "InternalName", "CinzasDeAether"
             VALUE "OriginalFilename", "Cinzas-de-Aether.exe"
             VALUE "ProductName", "Cinzas de Aether"
-            VALUE "ProductVersion", "1.1.0 (1.1.0-09408780eb267184)"
+            VALUE "ProductVersion", "1.1.1 (1.1.1-44cf2796ec24480d)"
         END
     END
     BLOCK "VarFileInfo"
