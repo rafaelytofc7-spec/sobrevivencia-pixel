@@ -17,7 +17,7 @@ public class AlarmReceiver extends BroadcastReceiver{
         Intent open=new Intent(c,MainActivity.class);
         PendingIntent pi=PendingIntent.getActivity(c,code,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,"ponto"):new Notification.Builder(c);
-        b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("Escala Dia Sim Dia Não")
+        b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("DiaSim")
          .setContentText(msg).setContentIntent(pi).setAutoCancel(true);
         nm.notify(code,b.build());
     }

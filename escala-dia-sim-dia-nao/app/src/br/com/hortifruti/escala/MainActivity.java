@@ -62,8 +62,8 @@ public class MainActivity extends Activity{
         LinearLayout header=new LinearLayout(this);header.setOrientation(LinearLayout.VERTICAL);
         header.setBackground(grad(GREEN,Color.rgb(21,128,61),0));
         header.setPadding(dp(20),dp(22),dp(20),dp(18));
-        header.addView(tv("🌿 Escala Dia Sim Dia Não",23,true,Color.WHITE));
-        header.addView(tv("Trabalho e folga, sem complicação",14,false,Color.rgb(220,252,231)));
+        header.addView(tv("📅 DiaSim",23,true,Color.WHITE));
+        header.addView(tv("Dia sim, dia não: trabalho e folga sem complicação",14,false,Color.rgb(220,252,231)));
         root.addView(header);
         ScrollView sv=new ScrollView(this);sv.setFillViewport(true);
         content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
@@ -89,6 +89,7 @@ public class MainActivity extends Activity{
         }
     }
     void render(){
+        Db.sync(this);
         renderBar();content.removeAllViews();
         if(!Store.configured(this)){setup();return;}
         if(tab.equals("hoje"))renderHoje();else if(tab.equals("cal"))renderCal();else renderAjustes();
@@ -282,7 +283,7 @@ public class MainActivity extends Activity{
         pin.setOnClickListener(v->pinDialog(true,null));c3.addView(pin);
         c3.addView(tv("A confirmação usa a digital do aparelho; se não houver digital cadastrada, usa o PIN. O ponto é um registro pessoal guardado só neste celular, sem sincronização e sem ligação com sistema de empresa.",14,false,MUTED));
         add(c3);
-        add(tv("Versão 1.1",13,false,MUTED));
+        add(tv("DiaSim · Versão 1.2",13,false,MUTED));
     }
     String hash(String s){try{MessageDigest md=MessageDigest.getInstance("SHA-256");byte[] h=md.digest(s.getBytes("UTF-8"));
         StringBuilder b=new StringBuilder();for(byte x:h)b.append(String.format("%02x",x));return b.toString();}catch(Exception e){return s;}}

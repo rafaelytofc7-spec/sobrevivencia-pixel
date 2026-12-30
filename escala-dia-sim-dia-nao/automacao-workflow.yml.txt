@@ -1,4 +1,4 @@
-name: Escala Dia Sim Dia Nao - gerar APK
+name: DiaSim - gerar APK
 
 on:
   push:
@@ -49,14 +49,14 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Escala-Dia-Sim-Dia-Nao-v${{ steps.versao.outputs.v }}
+          name: Escala-DiaSim-v${{ steps.versao.outputs.v }}
           path: escala-dia-sim-dia-nao/dist/*.apk
 
       - name: Publicar Release com o APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: escala-v${{ steps.versao.outputs.v }}
-          name: Escala Dia Sim Dia Nao v${{ steps.versao.outputs.v }}
+          name: DiaSim v${{ steps.versao.outputs.v }}
           body: |
             Baixe o arquivo .apk abaixo no celular e toque nele para instalar.
             Se ja tiver o aplicativo instalado e a assinatura for a mesma,

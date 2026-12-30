@@ -1,10 +1,10 @@
-# FolgaCerta — banco de dados
+# DiaSim — banco de dados
 
-Nome escolhido: **FolgaCerta** (alternativas: DiaSim, EscalaViva). Nome de exibição; o pacote Android continua `br.com.hortifruti.escala` para atualizar por cima sem perder dados.
+Nome escolhido pelo usuário: **DiaSim** (alternativas eram FolgaCerta e EscalaViva). Nome de exibição; o pacote Android continua `br.com.hortifruti.escala` para atualizar por cima sem perder dados.
 
 Banco SQLite offline, no aparelho. Arquivos:
-- `folgacerta.sql` — esquema completo (CREATE TABLE e índices)
-- `folgacerta-exemplo.db` — banco de exemplo criado e testado com consultas
+- `diasim.sql` — esquema completo (CREATE TABLE e índices)
+- `diasim-exemplo.db` — banco de exemplo criado e testado com consultas
 
 ## Tabelas
 ```

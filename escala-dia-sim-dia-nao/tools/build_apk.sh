@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila o APK da Escala Dia Sim Dia Nao sem Gradle.
+# Compila o APK do DiaSim sem Gradle.
 # Precisa de: JDK 17+, Android SDK (platform android-34 e build-tools 34.0.0).
 # Uso: ANDROID_HOME=/caminho/do/sdk bash tools/build_apk.sh
 # Assinatura: se a variavel ESCALA_KEYSTORE apontar para um keystore existente,
@@ -31,7 +31,7 @@ if [ -z "$KS" ] || [ ! -f "$KS" ]; then
     -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
   echo "AVISO: assinado com chave de teste gerada agora."
 fi
-OUT="dist/Escala-Dia-Sim-Dia-Nao-v${VERSION}.apk"
+OUT="dist/Escala-DiaSim-v${VERSION}.apk"
 "$BT/apksigner" sign --ks "$KS" --ks-pass "pass:${ESCALA_KEYSTORE_PASS:-android}" \
   --key-pass "pass:${ESCALA_KEYSTORE_PASS:-android}" --out "$OUT" build/app-aligned.apk
 "$BT/apksigner" verify --verbose "$OUT"

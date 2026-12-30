@@ -1,6 +1,6 @@
-# Escala Dia Sim Dia Não
+# DiaSim — Escala Dia Sim Dia Não
 
-Aplicativo Android pessoal para acompanhar escala alternada de trabalho e folga,
+**DiaSim** é o nome do aplicativo Android pessoal para acompanhar escala alternada de trabalho e folga,
 com calendário, feriados nacionais, marcações de troca/extra/falta/acordo,
 bater ponto com digital ou PIN e notificação de lembrete nos dias de trabalho.
 Funciona sem internet e os dados ficam só no celular.
@@ -15,7 +15,7 @@ Quando a automação estiver ativa (ver abaixo), cada atualização gera uma
 Release neste repositório com o arquivo `.apk` pronto:
 
 1. Abra a aba **Releases** do repositório no celular.
-2. Baixe o arquivo `Escala-Dia-Sim-Dia-Nao-vX.Y.apk` da versão mais nova.
+2. Baixe o arquivo `Escala-DiaSim-vX.Y.apk` da versão mais nova.
 3. Toque no arquivo baixado e confirme a instalação. O Android pode pedir
    permissão para instalar de fonte desconhecida; é normal para APK fora da
    Play Store.
@@ -63,3 +63,6 @@ instala do zero, mas o Android recusa atualizar por cima da versão instalada
 - `tools/gerar_icone.py` — gera os ícones PNG na hora da compilação
 - `VERSION.txt` — versão atual; suba o número a cada atualização e ajuste
   `versionCode`/`versionName` no `AndroidManifest.xml`
+- `banco-de-dados/diasim.sql` — esquema SQLite do DiaSim; o aplicativo grava
+  os dados nesse banco (`diasim.db`) a cada abertura, migrando o que já existe
+  sem apagar nada
